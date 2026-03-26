@@ -1,6 +1,6 @@
 module DoubleQuack
 
-export solve
+export solve, custom_solve
 export Game, @game, @strategy_set, game_set_nneg!, game_set_null!
 
 include("utils.jl")

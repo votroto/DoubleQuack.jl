@@ -28,7 +28,7 @@ function unilateral_payoffs_continuous(
     ntuple(i -> x -> deviation(i, x), N)
 end
 
-function epspush(xs::Vector{NTuple{N, F}}, y; delta=1e-6) where {N,F}
+function update_smear_strategies(xs::Vector{NTuple{N, F}}, y; delta=1e-6) where {N,F}
     ys = NTuple{N, F}[]
     for x in xs
         cont = false
