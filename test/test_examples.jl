@@ -477,7 +477,7 @@ end
 
 examples = [ex_parrilo06_2_1, ex_parrilo06_3_1, ex_parrilo06_3_2, ex_razaviyayn20_5_1, ex_stein08_2_3, ex_zheng23_convex_nonconcave, ex_zheng23_kl_nonconcave, ex_zheng23_bilinearly_coupled_minimax, ex_zheng23_forsaken, ex_chasnov20_5_2, ex_chasnov20_b_1, ex_stein07_4_3_1, ex_ratliff13_location, ex_mertikopoulos18_fig1, ex_mertikopoulos18_2_2, ex_karlin59_vol2_sec71_ex1, ex_karlin59_vol2_sec71_ex2, ex_karlin59_vol2_sec76_pr1, ex_karlin59_vol2_sec76_pr2, ex_dresher61_pg110, ex_dresher61_pg111, ex_nie21_6_1_i, ex_nie21_6_1_ii, ex_nie21_6_1_iii, ex_nie21_6_1_iv, ex_nie21_6_2_i, ex_nie21_6_2_ii, ex_nie21_6_3_i, ex_nie21_6_3_ii, ex_nie21_6_4_i, ex_nie21_6_4_ii, ex_nie21_6_5, ex_nie21_6_6, ex_nie21_6_10]
 
-examples = [ex_nie21_6_10]
+#examples = [ex_nie21_6_10]
 for e in examples
     println(nameof(e))
     ne = solve(e(), eps=1e-3, max_iters=30)

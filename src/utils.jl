@@ -11,6 +11,10 @@ function max_incentive(values::NTuple{N,F}, best::NTuple{N,F}) where {N,F}
     incentive_max
 end
 
+function stop_reached_nash_or_iters(actions, mixed, values, best, iter; max_iters, eps)
+    iter >= max_iters || max_incentive(values, best) <= eps
+end
+
 function unilateral_payoffs_continuous(
     payoffs::NTuple{N,Function},
     actions::NTuple{N, AbstractVector},
@@ -28,6 +32,10 @@ function unilateral_payoffs_continuous(
     ntuple(i -> x -> deviation(i, x), N)
 end
 
+"""
+Tries to avoid adding strategies closer than `delta`,
+while keeping the last BR at the end
+"""
 function update_smear_strategies(xs::Vector{NTuple{N, F}}, y; delta=1e-6) where {N,F}
     ys = NTuple{N, F}[]
     for x in xs
